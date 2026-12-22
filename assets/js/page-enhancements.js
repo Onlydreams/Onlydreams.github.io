@@ -115,6 +115,25 @@
     });
   }
 
+  function wrapPostTables() {
+    const label = document.documentElement.lang === "en" ? "Data table" : "数据表";
+    const tables = document.querySelectorAll(
+      ".post-content table:not(.highlight table)",
+    );
+    tables.forEach(function (table) {
+      const container = document.createElement("div");
+      container.className = "table-scroll";
+      container.tabIndex = 0;
+      container.setAttribute("role", "region");
+      container.setAttribute(
+        "aria-label",
+        table.caption?.textContent.trim() || label,
+      );
+      table.before(container);
+      container.appendChild(table);
+    });
+  }
+
   window.SiteEnhancements = window.SiteEnhancements || {};
   window.SiteEnhancements.initPostToc = initPostToc;
 
@@ -123,5 +142,6 @@
     markActiveNav();
     initBackToTop();
     initPostToc();
+    wrapPostTables();
   });
 })();

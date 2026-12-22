@@ -225,14 +225,11 @@ class SiteFeaturesTest < Minitest::Test
 
   def test_homepage_explains_the_blog_focus_and_starting_points
     html = read_site("index.html")
-    start_section = html[/<section class="home-start".*?<\/section>/m]
+    intro = html[/<p class="home-intro".*?<\/p>/m]
 
-    assert_includes html, "AI Agent 工具链、开发环境与网络排障"
-    refute_nil start_section
-    assert_includes start_section, "从这里开始"
-    assert_includes start_section, 'href="/series/#series-ai-agent"'
-    assert_includes start_section, 'href="/series/#series-network-proxy"'
-    assert_includes start_section, 'href="/status/"'
+    refute_nil intro
+    assert_includes intro, "AI Agent 工具链、开发环境与网络排障"
+    assert_includes intro, 'href="/status/"'
   end
 
   def test_about_page_explains_editorial_principles_and_site_identity
@@ -401,6 +398,8 @@ class SiteFeaturesTest < Minitest::Test
     assert_includes html, 'id="markdown-toc-mobile"'
     assert_includes html, "目录需要启用 JavaScript 后显示。"
     refute_includes html, "toc_from_html"
+    assert_operator html.index('class="post-toc-mobile"'), :<, html.index('itemprop="articleBody"')
+    assert_operator html.index('itemprop="articleBody"'), :<, html.index('class="post-toc"')
   end
 
   def test_toc_is_generated_without_custom_jekyll_plugins
@@ -613,16 +612,18 @@ class SiteFeaturesTest < Minitest::Test
     assert_includes paginated_html, "<time datetime="
   end
 
-  def test_home_page_exposes_existing_series_as_topic_cards
+  def test_home_page_exposes_each_topic_once_before_the_article_list
     html = read_site("index.html")
-    styles = read_scss_sources
+    topics = html[/<section class="home-topics".*?<\/section>/m]
 
-    assert_includes html, "按主题探索"
-    assert_includes html, 'class="home-topic-grid"'
-    assert_includes html, 'href="/series/#series-ai-agent"'
-    assert_includes html, 'href="/series/#series-network-proxy"'
-    assert_includes styles, ".home-topic-grid"
-    assert_includes styles, ".home-topic-card"
+    refute_nil topics
+    assert_includes topics, "按主题探索"
+    %w[ai-agent network-proxy].each do |key|
+      link = %(href="/series/#series-#{key}")
+      assert_includes topics, link
+      assert_equal 1, html.scan(link).size
+    end
+    assert_operator html.index(topics), :<, html.index('class="post-list-heading"')
   end
 
   def test_public_contact_uses_github_without_noreply_email

@@ -11,7 +11,7 @@ html body {
 
 /* ---- A11y: Focus & Skip Link ---- */
 html body :focus-visible {
-  outline: 2px solid var(--accent-orange);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -35,8 +35,8 @@ html body .skip-link {
   position: absolute;
   left: 0;
   top: -100px;
-  background: var(--accent-orange);
-  color: #fff !important;
+  background: var(--text-primary);
+  color: var(--bg-primary) !important;
   padding: 0.75rem 1.25rem;
   font-weight: 600;
   border-radius: 0 0 8px 0;
@@ -90,14 +90,29 @@ html body p {
 
 html body a,
 html body a:visited {
-  color: var(--accent-orange);
+  color: var(--accent-text);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 html body a:hover {
-  color: var(--accent-orange);
-  text-decoration: underline;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+html body .social-media-list a:hover .username {
+  text-decoration: none;
+}
+
+html body .page-content p a,
+html body .post-content :is(li, td) a {
+  font-weight: 600;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+html body .page-content p a:hover,
+html body .post-content :is(li, td) a:hover {
+  background-color: var(--accent-orange-light);
 }
 
 /* ---- Header / Nav ---- */
@@ -132,12 +147,12 @@ html body .site-header {
 }
 
 .site-nav .page-link:hover {
-  color: var(--accent-orange);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
 .site-nav .page-link[aria-current="page"] {
-  color: var(--accent-orange);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -154,7 +169,7 @@ html body .site-header {
   }
 
   html body .site-nav .nav-trigger:focus-visible + label {
-    outline: 2px solid var(--accent-orange);
+    outline: 2px solid var(--accent-text);
     outline-offset: 2px;
   }
 }

@@ -1,7 +1,15 @@
 {%- comment -%}
   Client-side h2/h3 table of contents placeholder.
-  Usage: {% include toc.html html=content %}
 {%- endcomment -%}
+{%- if include.mobile -%}
+<details class="post-toc-mobile" data-toc-source=".post-content">
+  <summary>{% if page.lang == "en" %}Contents{% else %}目录{% endif %}</summary>
+  <ul id="markdown-toc-mobile"></ul>
+  <noscript>
+    <p class="toc-fallback">{% if page.lang == "en" %}Enable JavaScript to display the table of contents.{% else %}目录需要启用 JavaScript 后显示。{% endif %}</p>
+  </noscript>
+</details>
+{%- else -%}
 <aside
   class="post-toc"
   aria-labelledby="post-toc-title"
@@ -13,11 +21,4 @@
     <p class="toc-fallback">{% if page.lang == "en" %}Enable JavaScript to display the table of contents.{% else %}目录需要启用 JavaScript 后显示。{% endif %}</p>
   </noscript>
 </aside>
-
-<details class="post-toc-mobile" data-toc-source=".post-content">
-  <summary>{% if page.lang == "en" %}Contents{% else %}目录{% endif %}</summary>
-  <ul id="markdown-toc-mobile"></ul>
-  <noscript>
-    <p class="toc-fallback">{% if page.lang == "en" %}Enable JavaScript to display the table of contents.{% else %}目录需要启用 JavaScript 后显示。{% endif %}</p>
-  </noscript>
-</details>
+{%- endif -%}

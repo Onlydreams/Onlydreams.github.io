@@ -45,6 +45,8 @@ layout: default
 
     {%- include post-status.html -%}
 
+    {%- include toc.html mobile=true -%}
+
     <div class="post-content e-content" itemprop="articleBody">
       {{ content }}
     </div>
@@ -78,7 +80,7 @@ layout: default
     <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
   </article>
 
-  {%- include toc.html html=content -%}
+  {%- include toc.html -%}
 </div>
 
 <button id="back-to-top" class="back-to-top" aria-label="{% if page.lang == "en" %}Back to top{% else %}返回顶部{% endif %}">

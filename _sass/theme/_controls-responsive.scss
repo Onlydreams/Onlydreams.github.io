@@ -7,9 +7,9 @@ html body .theme-toggle {
   min-height: 44px;
   padding: 0 1rem;
   border-radius: 999px;
-  border: 1px solid #d97757;
+  border: 1px solid var(--accent-orange);
   background: var(--bg-card);
-  color: #d97757;
+  color: var(--accent-text);
   font-family:
     "Poppins",
     -apple-system,
@@ -64,22 +64,16 @@ html body .theme-toggle:active {
     font-size: 1.2rem;
   }
 
-  html body .post-title {
-    font-size: 1.6rem;
-  }
-
   html body h2 {
     font-size: 1.3rem;
   }
 
-  html body .wrapper,
-  html body article,
-  html body .post-content {
+  html body .wrapper {
     padding: 0 1rem;
   }
 
-  html body .post-list > li {
-    padding: 1rem;
+  html body .page-content {
+    padding-top: 1.8rem;
   }
 
   html body .post-adjacent-nav {
@@ -117,10 +111,6 @@ html body .theme-toggle:active {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  html body .post-list > li:hover {
-    transform: none !important;
   }
 
   html body .theme-toggle:active {

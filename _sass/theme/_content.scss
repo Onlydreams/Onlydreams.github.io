@@ -70,6 +70,25 @@ html body tr:last-child td {
   border-bottom: none;
 }
 
+html body .post-content .table-scroll {
+  max-width: 100%;
+  margin: 1.5rem 0;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+}
+
+html body .post-content .table-scroll > table {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  /* Without JS, constrain native tables and allow cell text to wrap. */
+  html body .post-content table:not(.table-scroll table, .highlight table) {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* ---- Footer ---- */
 html body .site-footer {
   background-color: var(--bg-secondary);

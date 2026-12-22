@@ -6,50 +6,29 @@ translation_key: home
 
 <div class="home">
   <h1 class="page-heading">可复现的开发工具与 AI Agent 实践</h1>
-  <p>聚焦 AI Agent 工具链、开发环境与网络排障，记录经过验证的配置、故障分析和风险边界。</p>
-
-  <section class="home-start" aria-labelledby="home-start-title">
-    <div class="home-section-heading">
-      <h2 id="home-start-title">从这里开始</h2>
-    </div>
-    <div class="home-topic-grid">
-      <a class="home-topic-card" href="{{ '/series/#series-ai-agent' | relative_url }}">
-        <strong>AI Agent 工作流</strong>
-        <span>从协作规则、Skills 管理和真实 Agent 实践开始。</span>
-      </a>
-      <a class="home-topic-card" href="{{ '/series/#series-network-proxy' | relative_url }}">
-        <strong>网络与代理排障</strong>
-        <span>按诊断、配置和验证路径解决连接问题。</span>
-      </a>
-      <a class="home-topic-card" href="{{ '/status/' | relative_url }}">
-        <strong>先看文章状态</strong>
-        <span>确认最后验证时间、适用环境和风险提示。</span>
-      </a>
-    </div>
-  </section>
+  <p class="home-intro">
+    聚焦 AI Agent 工具链、开发环境与网络排障，记录经过验证的配置、故障分析和风险边界。
+    <a href="{{ '/status/' | relative_url }}">查看文章状态</a>
+  </p>
 
   <section class="home-topics" aria-labelledby="home-topics-title">
-    <div class="home-section-heading">
-      <h2 id="home-topics-title">按主题探索</h2>
-      <a href="{{ '/series/' | relative_url }}">查看全部专题</a>
-    </div>
-    <div class="home-topic-grid">
+    <h2 id="home-topics-title">按主题探索</h2>
+    <ul class="home-topic-links">
       {%- for series in site.data.series -%}
-        {%- assign series_post_count = 0 -%}
+        {%- assign has_series_posts = false -%}
         {%- for post in site.posts -%}
           {%- if post.series contains series.key -%}
-            {%- assign series_post_count = series_post_count | plus: 1 -%}
+            {%- assign has_series_posts = true -%}
+            {%- break -%}
           {%- endif -%}
         {%- endfor -%}
-        {%- if series_post_count > 0 -%}
-          <a class="home-topic-card" href="{{ '/series/' | append: '#series-' | append: series.key | relative_url }}">
-            <span class="home-topic-count">{{ series_post_count }} 篇</span>
-            <strong>{{ series.title | escape }}</strong>
-            <span>{{ series.description | escape }}</span>
-          </a>
+        {%- if has_series_posts -%}
+          <li>
+            <a href="{{ '/series/' | append: '#series-' | append: series.key | relative_url }}">{{ series.title | escape }}</a>
+          </li>
         {%- endif -%}
       {%- endfor -%}
-    </div>
+    </ul>
   </section>
 
   {%- if paginator.posts.size > 0 -%}
