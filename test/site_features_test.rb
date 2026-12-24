@@ -943,7 +943,7 @@ class SiteFeaturesTest < Minitest::Test
 
     assert_path_exists workflow_path
     workflow = File.read(workflow_path)
-    assert_includes workflow, "macos-latest"
+    assert_includes workflow, "macos-15-intel"
     assert_includes workflow, "windows-latest"
     assert_includes workflow, "ruby-version: .ruby-version"
     %w[bin/preflight bin/setup bin/test bin/serve].each do |script|

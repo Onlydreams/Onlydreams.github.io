@@ -13,7 +13,8 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          # Hosted ARM64 jobs repeatedly failed to acquire a runner.
+          - macos-15-intel
           - windows-latest
     runs-on: ${{ matrix.os }}
     steps:
